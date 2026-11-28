@@ -1,0 +1,10 @@
+# Build output
+bin/
+obj/
+
+# IDE files
+.vs/
+.vscode/
+
+# macOS
+.DS_Store

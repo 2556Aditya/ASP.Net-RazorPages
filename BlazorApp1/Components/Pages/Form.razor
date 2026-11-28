@@ -1,0 +1,126 @@
+
+@page "/simpleform"
+
+<h3 class="text-primary mb-4">Student Registration</h3>
+
+<div class="card p-4 shadow-sm">
+    <EditForm Model="@student" OnValidSubmit="Submit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label>Full Name</label>
+            <InputText class="form-control"
+                       @bind-Value="student.Name"
+                       placeholder="Enter your name" />
+            <ValidationMessage For="@(() => student.Name)" />
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <InputText class="form-control"
+                       @bind-Value="student.Email"
+                       placeholder="Enter email" />
+            <ValidationMessage For="@(() => student.Email)" />
+        </div>
+
+        <div class="mb-3">
+            <label>Age</label>
+            <InputNumber class="form-control"
+                         @bind-Value="student.Age" />
+        </div>
+
+        <div class="mb-3">
+            <label>Gender</label>
+            <InputRadioGroup @bind-Value="student.Gender">
+                <InputRadio Value="@("Male")" /> Male
+                <InputRadio Value="@("Female")" /> Female
+                <InputRadio Value="@("Other")" /> Other
+            </InputRadioGroup>
+        </div>
+
+        <div class="mb-3">
+            <label>Course</label>
+            <InputSelect class="form-select"
+                         @bind-Value="student.Course">
+                <option value="">Select Course</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">IT</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Electronics">Electronics</option>
+            </InputSelect>
+        </div>
+
+        <div class="mb-3">
+            <label>Address</label>
+            <InputTextArea class="form-control"
+                           @bind-Value="student.Address" />
+        </div>
+
+        <div class="form-check mb-3">
+            <InputCheckbox class="form-check-input"
+                           @bind-Value="student.Agree" />
+            <label class="form-check-label">
+                I agree to the terms and conditions
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Register
+        </button>
+
+        <button type="button" class="btn btn-secondary ms-2"
+                @onclick="Reset">
+            Reset
+        </button>
+    </EditForm>
+</div>
+
+@if (submitted)
+{
+    <div class="alert alert-success mt-4">
+        <h5>Registration Successful!</h5>
+        <p>Name: @student.Name</p>
+        <p>Email: @student.Email</p>
+        <p>Age: @student.Age</p>
+        <p>Gender: @student.Gender</p>
+        <p>Course: @student.Course</p>
+        <p>Address: @student.Address</p>
+    </div>
+}
+
+@code {
+    private Student student = new();
+    private bool submitted = false;
+
+    private void Submit()
+    {
+        submitted = true;
+    }
+
+    private void Reset()
+    {
+        student = new Student();
+        submitted = false;
+    }
+
+    public class Student
+    {
+        [System.ComponentModel.DataAnnotations.Required]
+        public string Name { get; set; } = "";
+
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.EmailAddress]
+        public string Email { get; set; } = "";
+
+        public int Age { get; set; }
+
+        public string Gender { get; set; } = "";
+
+        public string Course { get; set; } = "";
+
+        public string Address { get; set; } = "";
+
+        public bool Agree { get; set; }
+    }
+}
